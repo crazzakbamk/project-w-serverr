@@ -7,7 +7,7 @@ const MAX_PLAYERS = 20;
 const players = new Map();
 
 const server = http.createServer((req, res) => {
-  if (req.url === "/health") {
+  if (req.url.split("?")[0] === "/health") {
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({
       status: "online",
